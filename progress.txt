@@ -1,0 +1,54 @@
+﻿Progress Log
+
+Completed:
+- Initialized project-helper workspace.
+- Used Firecrawl search and saved research to .firecrawl/project-helper-research.json.
+- Used Context7 for FastAPI, LangChain, and Vue current docs.
+- Generated and persisted UI design system at design-system/project-helper/MASTER.md.
+- Implemented FastAPI backend with SQLite cache, GitHub clone/update, source scanner, SSE progress, report generation, and LangChain-based source QA streaming.
+- Implemented Vue 3 frontend with repository submission, project cache list, progress timeline, Markdown report rendering, syntax highlighting, and streaming chat UI.
+- Added README, backend requirements, frontend package config, .gitignore, and backend test.
+- Installed backend and frontend dependencies.
+- Validation passed: pytest, py_compile, npm run build, FastAPI TestClient health check, small GitHub repo end-to-end analysis, cache hit check, temporary backend/frontend service startup check.
+- Created backend/.env with DeepSeek settings from user-provided key.
+- Started backend on http://127.0.0.1:8000. Reloader PID observed: 16784.
+- Confirmed frontend is running on http://127.0.0.1:5173 with PID 9952.
+- Verified backend health and frontend proxy health both return {"status":"ok"}.
+- Browser Use E2E tested initial render, new repository analysis, SSE progress, report rendering, cache hit, invalid GitHub URL error, project cache selection, and streaming source QA.
+- Fixed issues found during Browser Use testing:
+  - Added extensionless text filenames such as README/LICENSE to source scanning.
+  - Added LLM timeout/fallback so analysis cannot stay stuck indefinitely when model generation stalls.
+  - Added stale analyzing retry after 60 seconds.
+  - Injected repository file overview into QA prompts so source questions reliably cite real files.
+- Post-fix validation passed: pytest, py_compile, npm run build, browser console error/warning check, backend health, frontend proxy health.
+- Adjusted frontend UI density after user feedback: reduced oversized hero typography, panel padding, grid side widths, markdown heading sizes, form heights, chat/report spacing, and progress ring size to avoid squeezed dashboard layout.
+- Reworked frontend layout after follow-up feedback: app shell now uses near-full viewport width, command bar is compact, main grid uses responsive proportional columns, workspace/report/chat areas fill remaining viewport height instead of leaving side whitespace.
+- Fixed ugly global right-side scrollbar: locked html/body/#app to 100% height, disabled body scrolling on desktop, made report/chat/sidebar internal scroll regions, and added thin dark custom scrollbar styling.
+- Removed the top command/hero bar and merged GitHub repo input into the left project column.
+- Reworked desktop layout to use the whole viewport: left brand/input/cache column, central report workspace, right QA panel. Reduced grid minimum widths so the right QA panel no longer gets clipped at 1168px viewport width.
+- Converted the UI toward an IDE-style dense layout: removed gaps between the three major modules, removed rounded corners from major modules, removed big-card styling from main work areas, deleted low-value helper text, reduced inner padding, kept rounded rectangles only for smaller list/message controls.
+- Verified with Browser Use DOM checks in empty and cached-report states; console has no errors/warnings. Browser screenshot capture was intermittently timing out, but DOM state and prior visual checks confirmed layout structure.
+- Frontend build passed after IDE-style layout changes; frontend health check passed.
+- Softened the IDE-style panel transitions after visual feedback: removed hard full-panel borders, lowered separator contrast, added subtle pane gradients, and replaced major module dividers with low-opacity inset seams.
+- Validation passed after separator/transition refinement: npm run build, frontend proxy health check, root page status check, and Browser Use console/DOM checks.
+- Fixed subtle UI alignment issues and removed major module separators entirely: top bands now share a consistent height/padding, the left cache list is pinned to the remaining-height row even when no error message is present, and the three main panes are distinguished by nearby dark surface colors instead of divider lines.
+- Validation passed after alignment refinement: ui-ux-pro-max design-system check, npm run build, frontend proxy health check, and Browser Use reload/console/DOM checks. Browser screenshot capture still times out in the plugin, but the page itself loads and runs without console errors.
+- Reduced the middle analysis report typography only: report body text, headings, paragraph/list spacing, code blocks, and report padding are now denser while leaving the sidebar and source-QA chat typography unchanged.
+- Validation passed after report typography refinement: npm run build, root page status check, API health/projects checks, and Browser Use reload/cache-report/console/DOM checks. Browser screenshot capture still times out intermittently in the plugin.
+- Fixed cached-project QA context loss after page refresh: rewrote the backend source QA path to always reload the repository from the cached project repo_path, build a real local source context with file listing, keyword hits, and strategic entry/module previews, and avoid polluted chat/API-error history. The stream now emits tool progress and answers from real files even for abstract questions such as design patterns.
+- Improved report table readability: Markdown tables now have visible borders, header background, cell grid lines, and subtle alternating rows, with denser report-specific table spacing.
+- Validation passed after cached QA and table fixes: py_compile, pytest, npm run build, backend/frontend health checks, direct cached-project /ask streaming test, Markdown table render test with marked, and Browser Use refresh -> select cached project -> ask design-pattern question regression. Browser console had no errors.
+- Fixed QA output appearing to jump in all at once: added a frontend token queue/typewriter drain so bursty SSE chunks are rendered progressively, made SSE parsing robust to CRLF and multi-line data, fixed a token-drain race, and added immediate visible stream status chips before the backend/model returns the first token.
+- Validation passed after stream UX fix: npm run build, frontend health check, and Browser Use send-question check confirming the right panel shows immediate streaming status with no console errors.
+- Restarted services on 2026-04-29: stopped old listeners on ports 8000/5173, started FastAPI backend with py311 on http://127.0.0.1:8000 (reloader PID 30076, server PID 15644), and started Vite frontend on http://127.0.0.1:5173 (listener PID 4092). Backend health, frontend proxy health, root page, and projects API checks passed.
+
+In Progress:
+- Services are running for manual use.
+- GitHub publication is being retried after SSH key access was added.
+
+Next:
+- Open http://127.0.0.1:5173 and use project-helper normally.
+- Backend logs: logs/backend.log and logs/backend.err.log.
+- Fixed frontend progress completion state on 2026-04-29: SSE terminal completed/failed events now suppress the normal EventSource close from being misreported as “进度连接中断”, cache-hit loads clear stale errors, and completed projects render a ✔ progress badge instead of 100%.
+- Validation passed after completion-state fix: npm run build, backend pytest, Browser Use cached-project regression (✔ badge, no error box, no console errors), and Browser Use real new-repository analysis for githubtraining/hellogitworld (report rendered, ✔ badge, no stale error box, no console errors).
+- Confirm main has been pushed to git@github.com:zeta2333/project_helper.git.
